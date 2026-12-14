@@ -61,7 +61,7 @@ function Section({
 }) {
   return (
     <div
-      className="flex w-full flex-col gap-1.5 transition-[opacity,filter,transform] duration-400"
+      className="flex w-full flex-col gap-1.5 transition-[opacity,filter,transform,translate,scale] duration-400"
       style={{
         opacity: resolving ? 0.55 : 1,
         filter: resolving ? "blur(0.5px)" : "blur(0)",
@@ -169,7 +169,7 @@ export default function ChatComposer({
         <div className="flex justify-end pl-14">
           <div
             className="rounded-xl bg-field px-3 py-1.5 text-[13px] leading-[1.4] text-ink
-              transition-[opacity,transform] duration-300"
+              transition-[opacity,transform,translate,scale] duration-300"
             style={{
               opacity: sent ? 1 : 0,
               transform: sent ? "translateY(0)" : "translateY(10px)",
@@ -224,7 +224,7 @@ export default function ChatComposer({
               disabled={!canSend}
               onClick={send}
               className="flex size-7 items-center justify-center rounded-[8px]
-                transition-[background-color,color,transform] duration-200 enabled:active:scale-[0.96]"
+                transition-[background-color,color,transform,translate,scale] duration-200 enabled:active:scale-[0.96]"
               style={{
                 background: canSend ? "var(--ink)" : "var(--line-strong)",
                 color: canSend ? "var(--surface)" : "var(--ink-2)",

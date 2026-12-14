@@ -98,7 +98,7 @@ export default function ContextCards({
             <span
               className="inline-flex h-6 items-center gap-1.5 rounded-full bg-inset px-2
                 text-[12px] font-medium text-ink-2 shadow-btn
-                transition-[opacity,transform,background-color] duration-300 hover:bg-hover"
+                transition-[opacity,transform,translate,scale,background-color] duration-300 hover:bg-hover"
               style={{
                 opacity: chipsShown ? 1 : 0,
                 transform: chipsShown ? "scale(1)" : "scale(0.95)",

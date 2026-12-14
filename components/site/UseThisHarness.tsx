@@ -162,7 +162,7 @@ export function UseThisModal({ open, onClose }: { open: boolean; onClose: () => 
               href={REPO_URL}
               target="_blank"
               rel="noreferrer"
-              className="flex shrink-0 items-center gap-1.5 rounded-full bg-field px-2.5 py-1.5 text-[12px] font-medium text-ink shadow-btn transition-[background-color,transform] duration-150 hover:bg-hover active:scale-[0.97]"
+              className="flex shrink-0 items-center gap-1.5 rounded-full bg-field px-2.5 py-1.5 text-[12px] font-medium text-ink shadow-btn transition-[background-color,transform,translate,scale] duration-150 hover:bg-hover active:scale-[0.97]"
             >
               GitHub
               <Icon path={glyph.external} size={13} sw={2} />

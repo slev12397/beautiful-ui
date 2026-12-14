@@ -101,7 +101,7 @@ function EmailForm() {
               disabled={!valid || status === "loading"}
               className="flex h-9 shrink-0 items-center gap-1.5 rounded-control bg-ink px-3.5 text-[12.5px]
                 font-medium text-canvas shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_1px_2px_rgba(16,24,40,0.1)]
-                transition-[opacity,transform] duration-150 enabled:active:scale-[0.97] disabled:opacity-40"
+                transition-[opacity,transform,translate,scale] duration-150 enabled:active:scale-[0.97] disabled:opacity-40"
             >
               {status === "loading" ? (
                 <>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { Button, type ButtonVariant } from "@/components/atoms/Button";
 import { EntityChip } from "@/components/atoms/EntityChip";
 import { ValuePill } from "@/components/atoms/ValuePill";
@@ -98,6 +98,32 @@ function Meter({ signal, tone }: { signal: number; tone: string }) {
   );
 }
 
+/* A label that eases to its new width, so a button that becomes its own
+ * result (Accept → Accepted) doesn't knock its neighbour sideways. */
+function SwapLabel({ children }: { children: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [width, setWidth] = useState<number>();
+  useLayoutEffect(() => {
+    // offsetWidth ignores the button's press scale; +1 covers its rounding
+    if (ref.current) setWidth(ref.current.offsetWidth + 1);
+  }, [children]);
+  return (
+    <span
+      className="inline-flex justify-center overflow-x-clip transition-[width] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]"
+      style={{ width }}
+    >
+      <span
+        key={children}
+        ref={ref}
+        className="shrink-0 whitespace-nowrap"
+        style={{ animation: "fade-in 180ms ease-out both" }}
+      >
+        {children}
+      </span>
+    </span>
+  );
+}
+
 export default function RecommendationCard({
   options = OPTIONS,
   labels,
@@ -185,7 +211,7 @@ export default function RecommendationCard({
             onClick={() => setAccepted(true)}
             className="text-[12.5px]"
           >
-            {accepted ? t.accepted : active.cta}
+            <SwapLabel>{accepted ? t.accepted : active.cta}</SwapLabel>
           </Button>
         </span>
       </div>

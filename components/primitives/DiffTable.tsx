@@ -46,7 +46,7 @@ function IncludedMark({ included, tone }: { included: boolean; tone: "red" | "gr
   return (
     <span
       aria-hidden
-      className={`flex size-4.5 shrink-0 items-center justify-center rounded-[5px] transition-[background-color,color,transform] duration-150 ${
+      className={`flex size-4.5 shrink-0 items-center justify-center rounded-[5px] transition-[background-color,color,transform,translate,scale] duration-150 ${
         included
           ? tone === "red" ? "bg-red text-white" : "bg-green text-white"
           : "bg-inset text-ink-3 shadow-hairline"

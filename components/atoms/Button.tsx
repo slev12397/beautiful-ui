@@ -7,10 +7,12 @@ import { cn } from "@/lib/utils";
 const filledShadow = "shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]";
 
 /* Pill-shaped by default — the app's core button style. Explicit symmetric
- * padding (not a fixed height) so the top/bottom spacing is always equal. */
+ * padding (not a fixed height) so the top/bottom spacing is always equal.
+ * Tailwind 4 presses with the `scale` property, so it has to be in the
+ * transition list: `transform` alone would make the press snap. */
 export const buttonVariants = cva(
   `inline-flex items-center justify-center font-medium select-none
-   transition-[transform,background-color,opacity] duration-150 ease-out
+   transition-[transform,translate,scale,background-color,opacity] duration-150 ease-out
    active:scale-[0.96] disabled:opacity-50 disabled:pointer-events-none`,
   {
     variants: {

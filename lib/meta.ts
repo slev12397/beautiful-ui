@@ -8,6 +8,8 @@ export type Meta = {
   deps?: string[];
   /** npm packages the component imports — install these */
   npm?: string[];
+  /** small label beside the title (used by the proposals page) */
+  tag?: string;
 };
 
 /** Shared building blocks that primitives import but that don't get their own
@@ -18,6 +20,7 @@ export const INTERNAL: Record<string, { title: string; path: string }> = {
   "entity-chip": { title: "EntityChip", path: "components/atoms/EntityChip.tsx" },
   "value-pill": { title: "ValuePill", path: "components/atoms/ValuePill.tsx" },
   shimmer: { title: "Shimmer", path: "components/atoms/Shimmer.tsx" },
+  "tool-logo": { title: "ToolLogo", path: "components/atoms/ToolLogo.tsx" },
   "stream-text": { title: "StreamText", path: "components/atoms/StreamText.tsx" },
 };
 

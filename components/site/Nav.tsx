@@ -7,8 +7,15 @@ import { META } from "@/lib/meta";
  * the section in view, and a single pill glides to whichever
  * item the pointer is over (falling back to the active one). */
 
-export function Nav() {
-  const [active, setActive] = useState(META[0].id);
+export function Nav({
+  items = META,
+  label = "Components",
+}: {
+  /** defaults to the gallery catalog; the proposals page passes its own */
+  items?: { id: string; title: string }[];
+  label?: string;
+} = {}) {
+  const [active, setActive] = useState(items[0].id);
   const [hovered, setHovered] = useState<string | null>(null);
   const [box, setBox] = useState<{ top: number; height: number } | null>(null);
   const listRef = useRef<HTMLUListElement>(null);
@@ -21,12 +28,12 @@ export function Nav() {
       },
       { rootMargin: "-20% 0px -70% 0px" },
     );
-    META.forEach((m) => {
+    items.forEach((m) => {
       const el = document.getElementById(m.id);
       if (el) observer.observe(el);
     });
     return () => observer.disconnect();
-  }, []);
+  }, [items]);
 
   // position the gliding pill on the hovered item, else the active one
   useLayoutEffect(() => {
@@ -35,8 +42,8 @@ export function Nav() {
   }, [hovered, active]);
 
   return (
-    <nav aria-label="Components">
-      <p className="mb-2 text-[11.5px] text-ink-3">Components</p>
+    <nav aria-label={label}>
+      <p className="mb-2 text-[11.5px] text-ink-3">{label}</p>
       <ul
         ref={listRef}
         onMouseLeave={() => setHovered(null)}
@@ -54,7 +61,7 @@ export function Nav() {
               "top 220ms cubic-bezier(0.23,1,0.32,1), height 220ms cubic-bezier(0.23,1,0.32,1), opacity 150ms ease",
           }}
         />
-        {META.map((m) => (
+        {items.map((m) => (
           <li
             key={m.id}
             ref={(el) => {

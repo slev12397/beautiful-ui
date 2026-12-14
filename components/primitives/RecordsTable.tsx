@@ -889,7 +889,7 @@ export default function RecordsTable({ rows = INITIAL_ROWS, fill = false }: { ro
               setCalc({ col: prop.col, resolved: 0 });
               setProp(null);
             }}
-            className="mt-2.5 flex h-9 w-full items-center justify-center gap-2 rounded-[9px] text-[12.5px] font-medium text-ink shadow-btn transition-[background-color,transform] duration-150 hover:bg-hover active:scale-[0.98] disabled:opacity-60"
+            className="mt-2.5 flex h-9 w-full items-center justify-center gap-2 rounded-[9px] text-[12.5px] font-medium text-ink shadow-btn transition-[background-color,transform,translate,scale] duration-150 hover:bg-hover active:scale-[0.98] disabled:opacity-60"
           >
             <Icon size={14} strokeWidth={1.9}><path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6" /></Icon>
             Go calculate

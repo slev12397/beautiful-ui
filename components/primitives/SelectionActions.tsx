@@ -111,7 +111,7 @@ const icons = {
 /* the single "keep" affirm — solid ink with a hairline (not the atom's filled
  * highlight) shadow, so it stays a local one-off rather than a Button variant */
 const primary =
-  "inline-flex h-7 shrink-0 items-center gap-1 rounded-full bg-ink px-2.5 text-[12.5px] font-normal text-canvas shadow-hairline transition-[opacity,transform] duration-150 hover:opacity-90 active:scale-[0.96]";
+  "inline-flex h-7 shrink-0 items-center gap-1 rounded-full bg-ink px-2.5 text-[12.5px] font-normal text-canvas shadow-hairline transition-[opacity,transform,translate,scale] duration-150 hover:opacity-90 active:scale-[0.96]";
 
 
 const DEFAULT_ACTIONS: SelectionActionSet = {
@@ -397,7 +397,7 @@ export default function SelectionActions({
                   type="button"
                   aria-label="Try again"
                   onClick={() => run(action)}
-                  className="flex size-7 shrink-0 items-center justify-center rounded-full text-ink-3 transition-[background-color,color,transform] duration-150 hover:bg-hover-2 hover:text-ink-2 active:scale-[0.96]"
+                  className="flex size-7 shrink-0 items-center justify-center rounded-full text-ink-3 transition-[background-color,color,transform,translate,scale] duration-150 hover:bg-hover-2 hover:text-ink-2 active:scale-[0.96]"
                 >
                   {icons.retry}
                 </button>
@@ -407,7 +407,7 @@ export default function SelectionActions({
             {mode === "idle" && (
               <>
                 <div
-                  className="flex min-w-0 items-center overflow-hidden transition-[max-width,opacity,transform] duration-400"
+                  className="flex min-w-0 items-center overflow-hidden transition-[max-width,opacity,transform,translate,scale] duration-400"
                   style={{
                     maxWidth: expanded
                       ? 0
@@ -455,7 +455,7 @@ export default function SelectionActions({
                 </div>
 
                 <div
-                  className="flex min-w-0 items-center gap-0.5 overflow-hidden transition-[max-width,opacity,transform] duration-400"
+                  className="flex min-w-0 items-center gap-0.5 overflow-hidden transition-[max-width,opacity,transform,translate,scale] duration-400"
                   style={{
                     maxWidth: hasPrompt ? 0 : expanded ? 462 : 224,
                     opacity: hasPrompt ? 0 : 1,
@@ -510,7 +510,7 @@ export default function SelectionActions({
                     aria-label={expanded ? "Show fewer actions" : "Show more actions"}
                     aria-expanded={expanded}
                     onClick={() => setExpanded((value) => !value)}
-                    className="flex size-7 shrink-0 items-center justify-center rounded-full text-ink transition-[background-color,transform] duration-200 hover:bg-hover active:scale-[0.96]"
+                    className="flex size-7 shrink-0 items-center justify-center rounded-full text-ink transition-[background-color,transform,translate,scale] duration-200 hover:bg-hover active:scale-[0.96]"
                   >
                     <span
                       className="flex transition-transform duration-400"
@@ -525,7 +525,7 @@ export default function SelectionActions({
                 </div>
 
                 <div
-                  className="flex min-w-0 items-center overflow-hidden transition-[max-width,opacity,transform] duration-400"
+                  className="flex min-w-0 items-center overflow-hidden transition-[max-width,opacity,transform,translate,scale] duration-400"
                   style={{
                     maxWidth: hasPrompt ? 30 : 0,
                     opacity: hasPrompt ? 1 : 0,
@@ -537,7 +537,7 @@ export default function SelectionActions({
                     type="button"
                     aria-label="Send edit instruction"
                     onClick={() => run(prompt.trim())}
-                    className="flex size-7 shrink-0 items-center justify-center rounded-full bg-ink text-surface transition-[opacity,transform] duration-200 active:scale-[0.94]"
+                    className="flex size-7 shrink-0 items-center justify-center rounded-full bg-ink text-surface transition-[opacity,transform,translate,scale] duration-200 active:scale-[0.94]"
                   >
                     {icons.send}
                   </button>
