@@ -62,6 +62,7 @@ export const META: Meta[] = [
     caption: "An unanswered request lapses with one way forward.",
     file: "ApprovalExpired.tsx",
     deps: ["button", "shimmer"],
+    variants: ["Waiting", "Expired", "Timed out", "Failed", "Approved"],
     pin: true,
   },
   {
@@ -201,18 +202,9 @@ export const META: Meta[] = [
   {
     id: "agent-avatar",
     title: "Agent Avatar",
-    caption: "A glass orb grown from the agent's name, alive with what it's doing.",
+    caption: "A glass marble grown from the agent's name.",
     file: "AgentAvatar.tsx",
     deps: ["button", "segmented-control"],
-    variants: ["Orb", "Keycap"],
-    pin: true,
-  },
-  {
-    id: "connected-tools",
-    title: "Connected Tools",
-    caption: "Tool logos that swell under the pointer, like the Dock.",
-    file: "ConnectedTools.tsx",
-    deps: ["button", "tool-logo"],
     pin: true,
   },
   {

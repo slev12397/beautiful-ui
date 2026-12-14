@@ -23,18 +23,20 @@ import { Shimmer } from "@/components/atoms/Shimmer";
  * ───────────────────────────────────────────────────────── */
 
 type Status = "waiting" | "sending" | "expired" | "timedout" | "failed" | "approved" | "declined";
-type Tab = "waiting" | "expired" | "timedout" | "failed" | "approved";
 
 const EASE = "cubic-bezier(0.23,1,0.32,1)";
 const COUNTDOWN = 12;
 
-const TABS: { id: Tab; label: string }[] = [
-  { id: "waiting", label: "Waiting" },
-  { id: "expired", label: "Expired" },
-  { id: "timedout", label: "Timed out" },
-  { id: "failed", label: "Failed" },
-  { id: "approved", label: "Approved" },
-];
+/* the tab each state belongs to */
+const LABELS: Record<Status, string> = {
+  waiting: "Waiting",
+  sending: "Waiting",
+  expired: "Expired",
+  timedout: "Timed out",
+  failed: "Failed",
+  approved: "Approved",
+  declined: "Approved",
+};
 
 const STRIP: Record<"why" | "expired" | "timedout" | "failed", { tone: string; label: string; text: string }> = {
   why: { tone: "bg-inset text-ink-2", label: "Why", text: "Pistachio is down to 2 tubs at Mission St." },
@@ -99,7 +101,15 @@ function Check({ size = 10 }: { size?: number }) {
 
 const ring = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent";
 
-export default function ApprovalExpired(_props: { variant?: string }) {
+export default function ApprovalExpired({
+  variant = "Waiting",
+  onVariantChange,
+}: {
+  /** which state to show: Waiting, Expired, Timed out, Failed or Approved */
+  variant?: string;
+  /** called when the card moves to another state by itself */
+  onVariantChange?: (variant: string) => void;
+}) {
   const [status, setStatus] = useState<Status>("waiting");
   const [left, setLeft] = useState(COUNTDOWN);
   const [auto, setAuto] = useState(true);
@@ -118,6 +128,21 @@ export default function ApprovalExpired(_props: { variant?: string }) {
     if (next === "waiting") setLeft(COUNTDOWN);
     setStatus(next);
   }, []);
+
+  /* tell the tabs where the card is, and follow them when they're pressed */
+  const label = LABELS[status];
+  const shown = useRef(label);
+  useEffect(() => {
+    shown.current = label;
+    onVariantChange?.(label);
+  }, [label, onVariantChange]);
+  useEffect(() => {
+    if (variant === shown.current) return;
+    const next = (Object.keys(LABELS) as Status[]).find((s) => LABELS[s] === variant);
+    if (!next) return;
+    takeOver();
+    go(next);
+  }, [variant, takeOver, go]);
 
   /* countdown — when it reaches 0:00 the ask expires on its own */
   useEffect(() => {
@@ -178,13 +203,11 @@ export default function ApprovalExpired(_props: { variant?: string }) {
   const folded = status === "approved" || status === "declined";
   const lapsed = status === "expired" || status === "timedout" || status === "failed";
   const strip = STRIP[lapsed ? status : "why"];
-  const tab: Tab | null = status === "sending" ? "waiting" : status === "declined" ? null : status;
-  const tabIndex = tab ? TABS.findIndex((t) => t.id === tab) : -1;
   const urgent = status === "waiting" && left <= 5;
   const press = (k: "approve" | "action") => (pressed === k ? { transform: "scale(0.96)" } : undefined);
 
   return (
-    <div className="flex w-full max-w-[380px] flex-col items-center gap-4" onPointerDown={takeOver}>
+    <div className="flex w-full max-w-[380px] flex-col items-center" onPointerDown={takeOver}>
       <style>{`
         @keyframes p-approval-expired-in {
           from { opacity: 0; transform: translateY(3px); }
@@ -197,50 +220,13 @@ export default function ApprovalExpired(_props: { variant?: string }) {
         .p-approval-expired-in { animation: p-approval-expired-in 220ms ${EASE} both; }
         .p-approval-expired-land { animation: p-approval-expired-land 280ms ${EASE} 60ms both; }
         .p-approval-expired-height { transition: height 260ms ${EASE}; }
-        .p-approval-expired-thumb { transition: transform 240ms ${EASE}, opacity 150ms ease-out; }
         @media (prefers-reduced-motion: reduce) {
           @keyframes p-approval-expired-fade { from { opacity: 0; } to { opacity: 1; } }
           .p-approval-expired-in,
           .p-approval-expired-land { animation-name: p-approval-expired-fade; }
           .p-approval-expired-height { transition: none; }
-          .p-approval-expired-thumb { transition: opacity 150ms ease-out; }
         }
       `}</style>
-
-      {/* state switcher — a small segmented control, one gliding thumb */}
-      <div
-        role="tablist"
-        aria-label="Approval state"
-        className="relative grid h-7 w-full select-none rounded-full bg-hover-2 p-0.5"
-        style={{ gridTemplateColumns: `repeat(${TABS.length}, 1fr)` }}
-      >
-        <span
-          aria-hidden
-          className="p-approval-expired-thumb absolute inset-y-0.5 left-0.5 rounded-full bg-surface shadow-hairline"
-          style={{
-            width: `calc((100% - 4px) / ${TABS.length})`,
-            transform: `translateX(${Math.max(tabIndex, 0) * 100}%)`,
-            opacity: tabIndex < 0 ? 0 : 1,
-          }}
-        />
-        {TABS.map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            role="tab"
-            aria-selected={t.id === tab}
-            onClick={() => {
-              takeOver();
-              go(t.id);
-            }}
-            className={`relative z-10 rounded-full px-1 text-[11.5px] font-medium whitespace-nowrap transition-colors duration-150 ${ring} ${
-              t.id === tab ? "text-ink" : "text-ink-3 hover:text-ink-2"
-            }`}
-          >
-            {t.label}
-          </button>
-        ))}
-      </div>
 
       {/* the card — height eases between card and folded line; padding keeps the shadow unclipped */}
       <div

@@ -179,11 +179,6 @@
       "title": "Agent Avatar"
     },
     {
-      "name": "connected-tools",
-      "type": "registry:component",
-      "title": "Connected Tools"
-    },
-    {
       "name": "credential-setup",
       "type": "registry:component",
       "title": "Credential Setup"

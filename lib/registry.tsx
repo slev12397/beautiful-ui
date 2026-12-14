@@ -27,13 +27,14 @@ import ApprovalExpired from "@/components/primitives/ApprovalExpired";
 import AgentAsk from "@/components/primitives/AgentAsk";
 import TaskRowsPlan from "@/components/primitives/TaskRowsPlan";
 import AgentAvatar from "@/components/primitives/AgentAvatar";
-import ConnectedTools from "@/components/primitives/ConnectedTools";
 import CredentialSetup from "@/components/primitives/CredentialSetup";
 import AutomationSentence from "@/components/primitives/AutomationSentence";
 
-export type Entry = Meta & { Demo: ComponentType<{ variant?: string }> };
+type Demo = ComponentType<{ variant?: string; onVariantChange?: (variant: string) => void }>;
 
-const DEMOS: Record<string, ComponentType<{ variant?: string }>> = {
+export type Entry = Meta & { Demo: Demo };
+
+const DEMOS: Record<string, Demo> = {
   "loading-state": LoadingState,
   "thinking-state": ThinkingState,
   "streaming-text": StreamingText,
@@ -59,7 +60,6 @@ const DEMOS: Record<string, ComponentType<{ variant?: string }>> = {
   "agent-ask": AgentAsk,
   "task-rows-plan": TaskRowsPlan,
   "agent-avatar": AgentAvatar,
-  "connected-tools": ConnectedTools,
   "credential-setup": CredentialSetup,
   "automation-sentence": AutomationSentence,
 };
