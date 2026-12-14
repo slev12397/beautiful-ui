@@ -283,7 +283,7 @@ function AnomalyCard({ data: anomaly = ANOMALY_DATA }: { data?: AnomalyData }) {
                 type="button"
                 aria-pressed={metric === item}
                 onClick={() => setMetric(item)}
-                className={`rounded-full px-2 py-0.5 text-[10.5px] font-medium transition-[background-color,color,box-shadow,transform] duration-150 active:scale-[0.96] ${
+                className={`rounded-full px-2 py-0.5 text-[10.5px] font-medium transition-[background-color,color,box-shadow,transform,translate,scale] duration-150 active:scale-[0.96] ${
                   metric === item ? "bg-surface text-ink shadow-btn" : "text-ink-3 hover:text-ink-2"
                 }`}
               >
@@ -380,7 +380,7 @@ function AllocationCard({ segments = ALLOCATION_SEGMENTS }: { segments?: Allocat
             aria-pressed={selected === s.name}
             aria-label={`${s.label}: ${s.pct}%`}
             onClick={() => setSelected(s.name)}
-            className={`relative h-full overflow-hidden rounded-full ${s.cls} transition-[opacity,transform,box-shadow] duration-300 active:scale-[0.98]`}
+            className={`relative h-full overflow-hidden rounded-full ${s.cls} transition-[opacity,transform,translate,scale,box-shadow] duration-300 active:scale-[0.98]`}
             style={{
               width: `${s.pct}%`,
               opacity: selected === s.name ? 1 : 0.58,
@@ -406,7 +406,7 @@ function AllocationCard({ segments = ALLOCATION_SEGMENTS }: { segments?: Allocat
             type="button"
             aria-pressed={selected === s.name}
             onClick={() => setSelected(s.name)}
-            className={`flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[11px] transition-[background-color,color,transform] duration-150 active:scale-[0.96] ${
+            className={`flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[11px] transition-[background-color,color,transform,translate,scale] duration-150 active:scale-[0.96] ${
               selected === s.name ? "bg-field text-ink" : "text-ink-2 hover:bg-hover hover:text-ink"
             }`}
           >
@@ -510,7 +510,7 @@ export default function InsightCards({
               aria-label={i === 0 ? "Previous insight" : "Next insight"}
               onClick={() => move(i === 0 ? -1 : 1)}
               className="flex size-6 items-center justify-center rounded-[6px] text-ink-3
-                transition-[background-color,color,transform] duration-100 hover:bg-hover
+                transition-[background-color,color,transform,translate,scale] duration-100 hover:bg-hover
                 hover:text-ink active:scale-[0.96]"
             >
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">

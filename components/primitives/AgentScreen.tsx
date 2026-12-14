@@ -231,7 +231,7 @@ export default function AgentScreen({
         <button
           type="button"
           onClick={endRecording}
-          className="inline-flex h-[27px] items-center gap-1.5 rounded-full bg-red pl-2.5 pr-3 text-[13px] font-medium leading-none text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] transition-[transform,filter] duration-150 ease-out hover:brightness-95 active:scale-[0.96]"
+          className="inline-flex h-[27px] items-center gap-1.5 rounded-full bg-red pl-2.5 pr-3 text-[13px] font-medium leading-none text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] transition-[transform,translate,scale,filter] duration-150 ease-out hover:brightness-95 active:scale-[0.96]"
         >
           <span className="size-2.5 rounded-[2px] bg-white" />
           End

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "segmented-control",
+  "type": "registry:ui",
+  "title": "SegmentedControl",
+  "description": "Shared building block used by other Beautiful UI components.",
+  "registryDependencies": [
+    "https://www.beautifului.dev/r/foundation.json"
+  ],
+  "files": [
+    {
+      "path": "components/atoms/SegmentedControl.tsx",
+      "content": "\"use client\";\n\n/** Segmented control — equal-width segments, sliding thumb. */\nexport function SegmentedControl<T extends string>({\n  options,\n  value,\n  onChange,\n  className = \"\",\n}: {\n  options: readonly T[];\n  value: T;\n  onChange: (v: T) => void;\n  className?: string;\n}) {\n  const index = options.indexOf(value);\n  return (\n    <div\n      className={`relative inline-grid h-8 select-none rounded-full bg-line/60 p-0.5 ${className}`}\n      style={{ gridTemplateColumns: `repeat(${options.length}, 1fr)` }}\n      role=\"tablist\"\n    >\n      <span\n        aria-hidden\n        className=\"absolute inset-y-0.5 rounded-full bg-surface shadow-hairline\n          transition-transform duration-200\"\n        style={{\n          width: `calc((100% - 4px) / ${options.length})`,\n          left: 2,\n          transform: `translateX(${index * 100}%)`,\n          transitionTimingFunction: \"cubic-bezier(0.23, 1, 0.32, 1)\",\n        }}\n      />\n      {options.map((opt) => (\n        <button\n          key={opt}\n          role=\"tab\"\n          aria-selected={opt === value}\n          onClick={() => onChange(opt)}\n          className={`relative z-10 rounded-full px-3 text-[13px] font-medium\n            transition-colors duration-150\n            ${opt === value ? \"text-ink\" : \"text-ink-3 hover:text-ink-2\"}`}\n        >\n          {opt}\n        </button>\n      ))}\n    </div>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "components/atoms/SegmentedControl.tsx"
+    }
+  ]
+}

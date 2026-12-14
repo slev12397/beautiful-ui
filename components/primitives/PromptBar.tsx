@@ -596,7 +596,7 @@ export default function PromptBar({
               setPlusOpen((current) => !current);
               inputRef.current?.focus();
             }}
-            className={`flex size-7 shrink-0 items-center justify-center justify-self-start text-ink-3 transition-[background-color,color,transform] duration-150 hover:bg-hover hover:text-ink active:scale-[0.94] ${
+            className={`flex size-7 shrink-0 items-center justify-center justify-self-start text-ink-3 transition-[background-color,color,transform,translate,scale] duration-150 hover:bg-hover hover:text-ink active:scale-[0.94] ${
               pill ? "rounded-full" : "rounded-[8px]"
             } ${plusOpen ? "bg-hover text-ink" : ""} ${wide ? "col-start-1 row-start-2" : "col-start-1 row-start-1"}`}
           >
@@ -669,7 +669,7 @@ export default function PromptBar({
             aria-label={listening ? "Stop dictation" : "Start dictation"}
             aria-pressed={listening}
             onClick={() => setListening((current) => !current)}
-            className={`flex size-7 shrink-0 items-center justify-center transition-[background-color,color,transform] duration-150 active:scale-[0.94] ${
+            className={`flex size-7 shrink-0 items-center justify-center transition-[background-color,color,transform,translate,scale] duration-150 active:scale-[0.94] ${
               pill ? "rounded-full" : "rounded-[8px]"
             } ${listening ? "bg-accent-tint text-accent-ink" : "text-ink-3 hover:bg-hover hover:text-ink"} ${wide ? "col-start-4 row-start-2" : "col-start-4 row-start-1"}`}
           >
@@ -694,7 +694,7 @@ export default function PromptBar({
             aria-label="Send"
             disabled={!canSend}
             onClick={send}
-            className={`flex size-7 shrink-0 items-center justify-center transition-[background-color,color,transform] duration-200 enabled:active:scale-[0.94] ${
+            className={`flex size-7 shrink-0 items-center justify-center transition-[background-color,color,transform,translate,scale] duration-200 enabled:active:scale-[0.94] ${
               pill ? "rounded-full" : "rounded-[8px]"
             } ${wide ? "col-start-5 row-start-2" : "col-start-5 row-start-1"}`}
             style={{

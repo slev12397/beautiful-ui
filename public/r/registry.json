@@ -34,6 +34,21 @@
       "title": "Shimmer"
     },
     {
+      "name": "segmented-control",
+      "type": "registry:ui",
+      "title": "SegmentedControl"
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch"
+    },
+    {
+      "name": "tool-logo",
+      "type": "registry:ui",
+      "title": "ToolLogo"
+    },
+    {
       "name": "stream-text",
       "type": "registry:ui",
       "title": "StreamText"
@@ -137,6 +152,46 @@
       "name": "selection-actions",
       "type": "registry:component",
       "title": "Selection Actions"
+    },
+    {
+      "name": "agent-screen",
+      "type": "registry:component",
+      "title": "Agent Screen"
+    },
+    {
+      "name": "approval-expired",
+      "type": "registry:component",
+      "title": "Expired Approval"
+    },
+    {
+      "name": "agent-ask",
+      "type": "registry:component",
+      "title": "Agent Ask"
+    },
+    {
+      "name": "task-rows-plan",
+      "type": "registry:component",
+      "title": "Task Plan"
+    },
+    {
+      "name": "agent-avatar",
+      "type": "registry:component",
+      "title": "Agent Avatar"
+    },
+    {
+      "name": "connected-tools",
+      "type": "registry:component",
+      "title": "Connected Tools"
+    },
+    {
+      "name": "credential-setup",
+      "type": "registry:component",
+      "title": "Credential Setup"
+    },
+    {
+      "name": "automation-sentence",
+      "type": "registry:component",
+      "title": "Automation Sentence"
     }
   ]
 }

@@ -210,7 +210,7 @@ export default function ToolChips({
                   </svg>
                   <svg
                     width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"
-                    className={`absolute transition-[opacity,transform] duration-150 group-hover/row:opacity-100 ${rowOpen ? "opacity-100" : "opacity-0"}`}
+                    className={`absolute transition-[opacity,transform,translate,scale] duration-150 group-hover/row:opacity-100 ${rowOpen ? "opacity-100" : "opacity-0"}`}
                     style={{ transform: rowOpen ? "rotate(0deg)" : "rotate(-90deg)" }}
                   >
                     <path d="M6 9l6 6 6-6" />

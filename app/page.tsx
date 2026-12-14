@@ -86,7 +86,7 @@ export default function Home() {
               target="_blank"
               rel="noreferrer"
               className="mt-2.5 inline-flex h-7 items-center gap-1.5 rounded-full bg-field px-2.5 text-[11.5px] font-medium text-ink
-                shadow-btn transition-[background-color,transform] duration-150 hover:bg-hover active:scale-[0.96]"
+                shadow-btn transition-[background-color,transform,translate,scale] duration-150 hover:bg-hover active:scale-[0.96]"
             >
               Book a call
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">

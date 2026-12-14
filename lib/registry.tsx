@@ -23,6 +23,13 @@ import ToolChips from "@/components/primitives/ToolChips";
 import SearchList from "@/components/primitives/SearchList";
 import SelectionActions from "@/components/primitives/SelectionActions";
 import AgentScreen from "@/components/primitives/AgentScreen";
+import ApprovalExpired from "@/components/primitives/ApprovalExpired";
+import AgentAsk from "@/components/primitives/AgentAsk";
+import TaskRowsPlan from "@/components/primitives/TaskRowsPlan";
+import AgentAvatar from "@/components/primitives/AgentAvatar";
+import ConnectedTools from "@/components/primitives/ConnectedTools";
+import CredentialSetup from "@/components/primitives/CredentialSetup";
+import AutomationSentence from "@/components/primitives/AutomationSentence";
 
 export type Entry = Meta & { Demo: ComponentType<{ variant?: string }> };
 
@@ -48,6 +55,13 @@ const DEMOS: Record<string, ComponentType<{ variant?: string }>> = {
   "search": SearchList,
   "selection-actions": SelectionActions,
   "agent-screen": AgentScreen,
+  "approval-expired": ApprovalExpired,
+  "agent-ask": AgentAsk,
+  "task-rows-plan": TaskRowsPlan,
+  "agent-avatar": AgentAvatar,
+  "connected-tools": ConnectedTools,
+  "credential-setup": CredentialSetup,
+  "automation-sentence": AutomationSentence,
 };
 
 export const REGISTRY: Entry[] = META.map((m) => ({ ...m, Demo: DEMOS[m.id] }));
