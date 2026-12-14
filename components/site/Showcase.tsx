@@ -5,8 +5,7 @@ import type { Entry } from "@/lib/registry";
 import { INTERNAL } from "@/lib/meta";
 
 /* ─────────────────────────────────────────────────────────
- * SHOWCASE — card grid + code overlay (shared by the gallery
- * and the proposals page)
+ * SHOWCASE — card grid + code overlay (shared by the gallery)
  * Demos run live and are directly interactable. Each card
  * has explicit actions: copy the source, or view the code.
  * ───────────────────────────────────────────────────────── */
@@ -339,7 +338,7 @@ export function Showcase({
             entry={entry}
             code={sources[entry.id] ?? ""}
             index={startIndex + i}
-            pin={pin}
+            pin={pin || !!entry.pin}
             onOpen={() => setOpenId(entry.id)}
           />
         ))}

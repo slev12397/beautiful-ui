@@ -11,7 +11,7 @@ export function Nav({
   items = META,
   label = "Components",
 }: {
-  /** defaults to the gallery catalog; the proposals page passes its own */
+  /** defaults to the gallery catalog */
   items?: { id: string; title: string }[];
   label?: string;
 } = {}) {

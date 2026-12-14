@@ -11,9 +11,19 @@ const read = (p) => fs.readFileSync(path.join(ROOT, p), "utf8");
 /* ── split globals.css: generic foundation vs. the two big per-component blocks ── */
 const globals = read("app/globals.css").split("\n");
 const slice = (a, b) => globals.slice(a, b).join("\n"); // 0-indexed, [a,b)
-const sidebarCss = slice(423, 505); // lines 424–505
-const recordsCss = slice(505, 1331); // lines 506–1331 (~55% of the old file)
-const foundationCss = [...globals.slice(0, 423), ...globals.slice(1331)].join("\n");
+/* Found by their headings, not line numbers, so editing globals.css can't
+ * move the cuts. */
+const lineOf = (text, back = 0) => {
+  const i = globals.findIndex((l) => l.includes(text));
+  if (i < 0) throw new Error(`globals.css: can't find the section "${text}"`);
+  return i - back;
+};
+const sidebarStart = lineOf("COMPONENT-SPECIFIC — SidebarNav", 1); // the rule above the heading
+const recordsStart = lineOf("COMPONENT-SPECIFIC — RecordsTable", 1);
+const recordsEnd = lineOf("── filter table electric status colors");
+const sidebarCss = slice(sidebarStart, recordsStart);
+const recordsCss = slice(recordsStart, recordsEnd); // ~55% of the file
+const foundationCss = [...globals.slice(0, sidebarStart), ...globals.slice(recordsEnd)].join("\n");
 
 const IMPORT_NOTE = (file) =>
   ` Then add \`@import "./${file}";\` to your app's globals.css.`;
@@ -25,10 +35,13 @@ const INTERNAL = {
   "entity-chip": { title: "EntityChip", path: "components/atoms/EntityChip.tsx", type: "registry:ui" },
   "value-pill": { title: "ValuePill", path: "components/atoms/ValuePill.tsx", type: "registry:ui" },
   shimmer: { title: "Shimmer", path: "components/atoms/Shimmer.tsx", type: "registry:ui" },
+  "segmented-control": { title: "SegmentedControl", path: "components/atoms/SegmentedControl.tsx", type: "registry:ui" },
+  switch: { title: "Switch", path: "components/atoms/Switch.tsx", type: "registry:ui" },
+  "tool-logo": { title: "ToolLogo", path: "components/atoms/ToolLogo.tsx", type: "registry:ui" },
   "stream-text": { title: "StreamText", path: "components/atoms/StreamText.tsx", type: "registry:ui" },
 };
 
-/* ── the 20 gallery primitives (title, file, internal deps, npm deps, extra css) ── */
+/* ── the gallery primitives (title, file, internal deps, npm deps, extra css) ── */
 const PRIMITIVES = [
   ["loading-state", "Loading State", "LoadingState.tsx", [], []],
   ["thinking-state", "Thinking", "ThinkingState.tsx", [], []],
@@ -50,6 +63,14 @@ const PRIMITIVES = [
   ["code-block", "Code Block", "CodeBlock.tsx", [], []],
   ["fine-tune-card", "Fine-tune Card", "FineTuneCard.tsx", ["glide-menu"], []],
   ["selection-actions", "Selection Actions", "SelectionActions.tsx", ["button", "shimmer", "stream-text"], ["iconoir-react"]],
+  ["agent-screen", "Agent Screen", "AgentScreen.tsx", ["button"], []],
+  ["approval-expired", "Expired Approval", "ApprovalExpired.tsx", ["button", "shimmer"], []],
+  ["agent-ask", "Agent Ask", "AgentAsk.tsx", ["button", "shimmer", "tool-logo"], []],
+  ["task-rows-plan", "Task Plan", "TaskRowsPlan.tsx", ["button", "shimmer"], []],
+  ["agent-avatar", "Agent Avatar", "AgentAvatar.tsx", ["button", "segmented-control"], []],
+  ["connected-tools", "Connected Tools", "ConnectedTools.tsx", ["button", "tool-logo"], []],
+  ["credential-setup", "Credential Setup", "CredentialSetup.tsx", ["button", "shimmer", "tool-logo"], []],
+  ["automation-sentence", "Automation Sentence", "AutomationSentence.tsx", ["button", "switch", "tool-logo"], []],
 ];
 
 const CAPTION = Object.fromEntries(

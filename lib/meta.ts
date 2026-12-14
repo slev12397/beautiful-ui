@@ -8,8 +8,10 @@ export type Meta = {
   deps?: string[];
   /** npm packages the component imports — install these */
   npm?: string[];
-  /** small label beside the title (used by the proposals page) */
+  /** small label beside the title */
   tag?: string;
+  /** hold the demo's top in place from the start: for demos that resize by themselves */
+  pin?: boolean;
 };
 
 /** Shared building blocks that primitives import but that don't get their own
@@ -20,6 +22,8 @@ export const INTERNAL: Record<string, { title: string; path: string }> = {
   "entity-chip": { title: "EntityChip", path: "components/atoms/EntityChip.tsx" },
   "value-pill": { title: "ValuePill", path: "components/atoms/ValuePill.tsx" },
   shimmer: { title: "Shimmer", path: "components/atoms/Shimmer.tsx" },
+  "segmented-control": { title: "SegmentedControl", path: "components/atoms/SegmentedControl.tsx" },
+  switch: { title: "Switch", path: "components/atoms/Switch.tsx" },
   "tool-logo": { title: "ToolLogo", path: "components/atoms/ToolLogo.tsx" },
   "stream-text": { title: "StreamText", path: "components/atoms/StreamText.tsx" },
 };
@@ -53,6 +57,22 @@ export const META: Meta[] = [
     deps: ["button", "glide-menu"],
   },
   {
+    id: "approval-expired",
+    title: "Expired Approval",
+    caption: "An unanswered request lapses with one way forward.",
+    file: "ApprovalExpired.tsx",
+    deps: ["button", "shimmer"],
+    pin: true,
+  },
+  {
+    id: "agent-ask",
+    title: "Agent Ask",
+    caption: "The agent asks for one thing; the rest wait behind it.",
+    file: "AgentAsk.tsx",
+    deps: ["button", "shimmer", "tool-logo"],
+    pin: true,
+  },
+  {
     id: "tool-chips",
     title: "Tool Chips",
     caption: "Code edits and tool calls as compact chips.",
@@ -64,6 +84,14 @@ export const META: Meta[] = [
     caption: "Live agent task status — running, failed, completed.",
     file: "TaskRows.tsx",
     variants: ["Capsules", "List"],
+  },
+  {
+    id: "task-rows-plan",
+    title: "Task Plan",
+    caption: "Approve a plan, then watch the same card run it.",
+    file: "TaskRowsPlan.tsx",
+    deps: ["button", "shimmer"],
+    pin: true,
   },
   {
     id: "chat-composer",
@@ -169,5 +197,38 @@ export const META: Meta[] = [
     file: "AgentScreen.tsx",
     deps: ["button"],
     variants: ["Working", "Loading"],
+  },
+  {
+    id: "agent-avatar",
+    title: "Agent Avatar",
+    caption: "A glass orb grown from the agent's name, alive with what it's doing.",
+    file: "AgentAvatar.tsx",
+    deps: ["button", "segmented-control"],
+    variants: ["Orb", "Keycap"],
+    pin: true,
+  },
+  {
+    id: "connected-tools",
+    title: "Connected Tools",
+    caption: "Tool logos that swell under the pointer, like the Dock.",
+    file: "ConnectedTools.tsx",
+    deps: ["button", "tool-logo"],
+    pin: true,
+  },
+  {
+    id: "credential-setup",
+    title: "Credential Setup",
+    caption: "Paste two keys in any order, then connect.",
+    file: "CredentialSetup.tsx",
+    deps: ["button", "shimmer", "tool-logo"],
+    pin: true,
+  },
+  {
+    id: "automation-sentence",
+    title: "Automation Sentence",
+    caption: "Write an automation as a sentence of editable tags.",
+    file: "AutomationSentence.tsx",
+    deps: ["button", "switch", "tool-logo"],
+    pin: true,
   },
 ];
