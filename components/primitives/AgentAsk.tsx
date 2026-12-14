@@ -12,8 +12,8 @@ import { ToolLogo } from "@/components/atoms/ToolLogo";
  * do, the evidence that made it ask, and the action, which names
  * what gets connected. A small well on the right shows that
  * evidence. The asks still waiting peek out behind as a stack:
- * point at it and they fan up at a slight angle, and pressing one
- * flips it to the front.
+ * point at the card's top edge and they fan up at a slight angle,
+ * and pressing one flips it to the front.
  *
  * It only moves as a reply:
  *    Not now   card drops down and out             120ms
@@ -49,6 +49,11 @@ const slot = (depth: number, fanned: boolean) =>
     ? `translateY(${depth === 0 ? -32 : -60}px) rotate(${depth === 0 ? -2.2 : 2.4}deg) scale(${depth === 0 ? 0.97 : 0.93})`
     : `translateY(${-(depth + 1) * 7}px) rotate(0deg) scale(${1 - (depth + 1) * 0.045}, 1)`;
 const lifted = (depth: number) => `translateY(-84px) rotate(${depth === 0 ? -3.5 : 3.5}deg) scale(0.98)`;
+
+/* The stack answers to its top edge only, not the card's body: the fan
+ * opens above this line, and a little slack keeps it from flickering. */
+const FAN_OPEN = 12; // px below the front card's top: its padding, no text
+const FAN_CLOSE = 24;
 
 type Ask = {
   id: string;
@@ -378,6 +383,15 @@ export default function AgentAsk(_props: { variant?: string }) {
     if (auto) setAuto(false);
   };
 
+  const fanFromTop = (e: React.PointerEvent) => {
+    takeOver(); // the demo mustn't fan the stack under a resting pointer
+    const top = surfaceRef.current?.getBoundingClientRect().top;
+    if (top === undefined) return;
+    const y = e.clientY - top;
+    if (y < FAN_OPEN) setFanned(true);
+    else if (y > FAN_CLOSE) setFanned(false);
+  };
+
   const face: Face = folded ? "pill" : "card";
   const count = queue.length;
   const stacked = face === "card" && outgoing === null && phase !== "leaving";
@@ -506,7 +520,8 @@ export default function AgentAsk(_props: { variant?: string }) {
 
       <div
         className="relative max-w-full"
-        onPointerEnter={() => setFanned(true)}
+        onPointerEnter={fanFromTop}
+        onPointerMove={fanFromTop}
         onPointerLeave={(e) => {
           if (e.pointerType !== "touch") setFanned(false);
         }}

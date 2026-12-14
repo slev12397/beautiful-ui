@@ -68,7 +68,6 @@ const PRIMITIVES = [
   ["agent-ask", "Agent Ask", "AgentAsk.tsx", ["button", "shimmer", "tool-logo"], []],
   ["task-rows-plan", "Task Plan", "TaskRowsPlan.tsx", ["button", "shimmer"], []],
   ["agent-avatar", "Agent Avatar", "AgentAvatar.tsx", ["button", "segmented-control"], []],
-  ["connected-tools", "Connected Tools", "ConnectedTools.tsx", ["button", "tool-logo"], []],
   ["credential-setup", "Credential Setup", "CredentialSetup.tsx", ["button", "shimmer", "tool-logo"], []],
   ["automation-sentence", "Automation Sentence", "AutomationSentence.tsx", ["button", "switch", "tool-logo"], []],
 ];

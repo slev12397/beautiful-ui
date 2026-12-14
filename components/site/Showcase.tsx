@@ -147,7 +147,7 @@ function Card({
           onKeyDownCapture={pinTop}
           className="w-full max-w-120 [&>*]:mx-auto"
         >
-          <Demo variant={variant} />
+          <Demo variant={variant} onVariantChange={setVariant} />
         </div>
         {entry.variants && (
           <div className="absolute bottom-2.5 left-1/2 flex -translate-x-1/2 rounded-full bg-field p-0.5">
@@ -158,7 +158,7 @@ function Card({
                   unpin();
                   setVariant(v);
                 }}
-                className={`rounded-full px-2 py-0.5 text-[11.5px] font-medium transition-[background-color,color,box-shadow] duration-150
+                className={`rounded-full px-2 py-0.5 text-[11.5px] font-medium whitespace-nowrap transition-[background-color,color,box-shadow] duration-150
                   ${variant === v ? "bg-surface text-ink shadow-btn" : "text-ink-3 hover:text-ink-2"}`}
               >
                 {v}

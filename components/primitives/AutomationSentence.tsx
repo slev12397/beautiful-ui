@@ -556,10 +556,7 @@ export default function AutomationSentence(_props: { variant?: string }) {
       `}</style>
 
       <div className="rounded-window bg-surface shadow-card">
-        <div className="flex items-center gap-1.5 px-3.5 pt-3 text-[11.5px] font-medium text-ink-3">
-          <Icon size={12} strokeWidth={2}>{KIND_GLYPH.trigger}</Icon>
-          New automation
-        </div>
+        <div className="px-3.5 pt-3 text-[11.5px] font-medium text-ink-3">New automation</div>
 
         {/* ── the sentence ── */}
         <div
@@ -623,7 +620,7 @@ export default function AutomationSentence(_props: { variant?: string }) {
             </span>
           )}
           {empty && (
-            <span aria-hidden="true" className="pointer-events-none absolute top-1.5 left-3.5 text-ink-3">
+            <span aria-hidden="true" className="pointer-events-none absolute top-1.5 left-3.5 text-ink-2">
               When something happens, do something…
             </span>
           )}
@@ -756,7 +753,7 @@ export default function AutomationSentence(_props: { variant?: string }) {
         {/* ── readout + turn on ── */}
         <div className="flex min-h-[48px] items-center gap-3 border-t border-line px-3.5 py-2.5">
           <p aria-live="polite" className="min-w-0 flex-1 truncate text-[11.5px] text-ink-3">
-            {on !== null ? null : ghost ? "Tab to complete" : empty ? "Start with “When…”" : null}
+            {on === null && ghost ? "Tab to complete" : null}
           </p>
           {on === null ? (
             <Button
